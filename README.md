@@ -246,7 +246,12 @@ Ikuti langkah-langkah berikut untuk menjalankan atau mengompilasi aplikasi:
    ```bash
    flutter build apk --release --dart-define-from-file=.env --dart-define=KUOTA_PINDAI_PEKANAN=200
    ```
-   Pada build biasa, kuota otomatis bernilai bawaan 10 per pekan tanpa perlu menambahkan flag tersebut.
+   Pada build biasa, kuota otomatis bernilai bawaan 5 per pekan tanpa perlu menambahkan flag tersebut.
+7. Membangun Berkas AAB untuk Play Store:
+   ```bash
+   flutter build appbundle --release --dart-define-from-file=.env --split-debug-info=build/simbol-dart
+   ```
+   `--dart-define-from-file=.env` wajib, karena tanpa itu fitur pindai mati di build rilis. `--split-debug-info` memisahkan simbol debug Dart dari aplikasi supaya AAB lebih kecil. Simpan folder `build/simbol-dart` per versi bila ingin membaca laporan crash nanti. Build rilis memakai R8 (`isMinifyEnabled` dan `isShrinkResources` di `android/app/build.gradle.kts`), jadi uji alur login Google, pindai struk, cadangan Firestore, dan iklan di HP setelah build.
 
 ## Struktur Folder
 
