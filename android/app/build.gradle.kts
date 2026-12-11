@@ -69,8 +69,10 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8: buang kode Java/Kotlin dan resource Android yang tidak dipakai
+            // (Firebase, ML Kit, AdMob) supaya AAB lebih kecil.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

@@ -28,7 +28,7 @@ class MaskotStruki extends StatelessWidget {
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: Image.asset(
-        'assets/images/maskot/maskot_${pose.name}.png',
+        'assets/images/maskot/maskot_${pose.name}.webp',
         width: ukuran,
         height: ukuran,
         fit: BoxFit.contain,
